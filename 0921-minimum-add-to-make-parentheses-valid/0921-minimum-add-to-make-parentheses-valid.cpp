@@ -1,24 +1,28 @@
 class Solution {
 public:
     int minAddToMakeValid(string s) {
-        //SO FOR THIS QUESTION WE HAVE TO CREATE A STACK & STORE ALL THE CHARACTERS AT THE STACK
-        //BUT THE CONDITION TELLS THAT IF THE STARTING PARENTHESES & ENDING PARENTHESES ARE COME AFTER ANOTHER , THEN THEY CANCEL 
-        //OTHERWISE THEY MARKED AS INCOMPLETE PARENTHESE
-        //IF THERE IS NO ENDING TAG AFTER THE STARTING TAG, THAT IS ALSO MARKED AS INCOMPLETE PARENTHESE
-        //WE HAVE TO RETURN THAT INCOMPLETE PARENTHESE
-
-        stack<char>st;
-        for(int i=0; i<s.length(); i++) 
-        {
-            if(!st.empty() && st.top()=='(' && s[i]==')')
-            {
-                st.pop();
+        stack<int>st;
+        int count=0;
+        for(char ch:s) {
+            if(st.empty()) {
+                st.push(ch);
+                count=1;
             }
-            else 
-            {
-                st.push(s[i]);
+            else {
+                if(st.top()=='(' && ch==')' || st.top()==')' && ch=='()') {
+                    st.pop();
+                    count--;
+                }
+                else {
+                    st.push(ch);
+                    count++;
+                }
             }
         }
-        return st.size();
+        return count;
     }
 };
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
